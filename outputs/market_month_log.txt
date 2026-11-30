@@ -1,0 +1,85 @@
+Data quality checks
+   {'order_lines': 180519, 'orders': 65752, 'first_order': Timestamp('2015-01-01 00:00:00'), 'last_order': Timestamp('2018-01-31 23:38:00')}
+   {'duplicate_lines': 0}
+   {'inconsistent_orders': 0}
+   {'lines_missing_keys': 0}
+   {'flag_mismatches': 4423.0, 'mismatches_on_shipped_orders': 0.0}
+   order lines: 180,519 | orders: 65,752 | 2015-01-01 to 2018-01-31
+
+Market-month cells with orders: 61 of 185 (5 markets x 37 months)
+Orders per cell: median 1318, min 40, max 2124
+Months where one market has 95%+ of the orders: 28 of 37
+
+Orders by market and month
+ market      Africa  Europe  LATAM  Pacific Asia  USCA
+month                                                
+2015-01-01       0       0   1787             0     0
+2015-02-01       0       0   1585             0     0
+2015-03-01       0       0   1781             0     0
+2015-04-01       0       0   1710             0     0
+2015-05-01       0      41   1735             0     0
+2015-06-01       0    1725      0             0     0
+2015-07-01       0    1763      0             0     0
+2015-08-01       0    1762      0             0     0
+2015-09-01       0    1706      0             0     0
+2015-10-01       0    1318      0           457     0
+2015-11-01       0       0      0          1729     0
+2015-12-01       0       0      0          1805     0
+2016-01-01       0       0      0          1772     0
+2016-02-01       0       0      0          1650     0
+2016-03-01       0       0      0          1764     0
+2016-04-01       0       0      0            50  1656
+2016-05-01       0       0      0             0  1763
+2016-06-01       0       0      0             0  1690
+2016-07-01       0       0      0             0  1758
+2016-08-01     165      40      0           144  1417
+2016-09-01     869     286      0           517    58
+2016-10-01     784     312      0           622    58
+2016-11-01     807     323      0           523    68
+2016-12-01     820     313      0           560    70
+2017-01-01     409     188    743           364    41
+2017-02-01       0       0   1614             0     0
+2017-03-01       0       0   1782             0     0
+2017-04-01       0       0   1739             0     0
+2017-05-01       0       0   1763             0     0
+2017-06-01       0     734    942             0     0
+2017-07-01       0    1776      0             0     0
+2017-08-01       0    1768      0             0     0
+2017-09-01       0    1723      0             0     0
+2017-10-01       0    2101      0             0     0
+2017-11-01       0     682      0          1373     0
+2017-12-01       0       0      0          2124     0
+2018-01-01       0       0      0          2123     0
+
+OTIF by market (all months)
+       market  months  orders  share_of_orders  otif_rate  expected_otif_mode_mix  min_month_otif  max_month_otif  share_first_class  share_second_class  months_outside_limits  months_outside_mode_adjusted_limits  longest_run_one_side
+      Europe      18 18561.0           0.2823     0.4075                  0.4073          0.3636          0.5500             0.1551              0.1944                      0                                    0                     3
+Pacific Asia      16 17577.0           0.2673     0.4058                  0.4080          0.3600          0.4223             0.1518              0.1974                      0                                    0                     4
+       LATAM      11 17181.0           0.2613     0.4118                  0.4090          0.4000          0.4307             0.1535              0.1925                      0                                    0                     7
+        USCA      10  8579.0           0.1305     0.4049                  0.4063          0.3448          0.5517             0.1560              0.1956                      0                                    0                     5
+      Africa       6  3854.0           0.0586     0.4159                  0.4162          0.3732          0.4621             0.1445              0.1855                      0                                    0                     2
+
+Cells outside 3-sigma limits: 0 on the standard p-chart, 0 around the mode-mix expectation (chance alone would give about 0.16)
+Largest |z|: standard 2.48, mode-mix adjusted 2.39
+Longest run on one side of the mode-mix expectation: 7 months (rule flags 8+)
+
+Dispersion test (is the month-to-month spread bigger than noise?)
+   standard p-chart, around each market's average: chi2 52.4 on 56 df, ratio 0.935, p = 0.6126
+   around the mode-mix expectation: chi2 42.3 on 61 df, ratio 0.694, p = 0.9671
+
+Company-wide by month
+   plain binomial noise: 0 of 37 months outside 3-sigma, largest |z| 2.03, longest run 3, chi2 22.4 on 36 df, ratio 0.623, p = 0.9626
+   mode-mix noise: 0 of 37 months outside 3-sigma, largest |z| 1.90, longest run 5, chi2 16.7 on 37 df, ratio 0.451, p = 0.9984
+   expected OTIF from mode mix ranges 0.3980 to 0.4229; actual 0.3840 to 0.4307
+
+Head to head, Aug 2016 to Jan 2017 (months where 4+ markets overlap)
+       market  months  orders  otif_rate  expected_otif_mode_mix  z_mode_adjusted first_month last_month
+      Africa       6  3854.0     0.4159                  0.4162          -0.0424  2016-08-01 2017-01-01
+Pacific Asia       6  2730.0     0.4037                  0.4046          -0.1127  2016-08-01 2017-01-01
+        USCA       6  1712.0     0.4054                  0.4023           0.2908  2016-08-01 2017-01-01
+      Europe       6  1462.0     0.4042                  0.3998           0.3974  2016-08-01 2017-01-01
+       LATAM       1   743.0     0.4253                  0.4245           0.0488  2017-01-01 2017-01-01
+   chi-square market x OTIF: chi2 2.08 on 4 df, p = 0.7202, Cramer's V 0.014, 10,501 orders
+   OTIF spread across markets: 2.2 points
+
+Outputs written to outputs and charts

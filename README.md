@@ -98,6 +98,21 @@ A 14-feature model can't beat two rules. Once shipping mode is removed, nothing 
 
 ![OTIF trend](charts/05_otif_trend.png)
 
+On a p-chart, none of the 37 months falls outside its 3-sigma limits (largest swing 2.0 sigma, longest run on one side of the average 3 months).
+
+**4. By market, month by month.** I ran OTIF for every market and month in SQL ([`sql/04_otif_by_market_month.sql`](sql/04_otif_by_market_month.sql)) and put each cell on a p-chart with two sets of limits: the market's own average, and what that month's mix of shipping modes alone would predict ([`market_month.py`](market_month.py)).
+
+![OTIF by market and month](charts/07_otif_market_month.png)
+
+The market field rotates. In 28 of 37 months a single market has 95% or more of the orders: LATAM from January to May 2015, then Europe, Pacific Asia, USCA, and so on. That leaves 61 market-month cells with orders out of 185. A market's average is mostly a stretch of calendar time, so I checked it two ways:
+
+- **Every cell against its limits.** None of the 61 market-months is outside its 3-sigma limits on either chart (chance alone would give about 0.2). The largest swing is 2.5 sigma on the standard chart and 2.4 sigma against the mode-mix line. No market runs 8 months on one side of its mode-mix line; the longest run is 7.
+- **Head to head where markets overlap.** From August 2016 to January 2017 four or five markets ship in the same months. Across 10,501 orders their OTIF spans 40.4% to 42.5%, and each market is within 0.4 sigma of what its mode mix predicts (chi-square p = 0.72, Cramér's V 0.014).
+
+![OTIF p-chart by market](charts/08_otif_market_pchart.png)
+
+The monthly swings are smaller than random noise would give. Around the mode-mix expectation, the sum of squared z-scores is 42 against 61 expected (company-wide: 17 against 37; the chance of a spread this small is 3% and 0.2%). Real order streams usually vary more than this; it fits with the simulated-looking transit times noted under Limits.
+
 ---
 
 ## Definitions
@@ -110,6 +125,7 @@ A 14-feature model can't beat two rules. Once shipping mode is removed, nothing 
 ## Limits
 
 - **The transit times look simulated.** They're perfectly uniform from 2 to 6 days, with identical distributions across 5 markets and 23 regions. Real networks are messier. Treat the specific percentages as a worked example; the method (test the suspects, check the promise against the distribution) is what carries over.
+- The market field rotates over time: most months hold one market's orders, and markets only overlap from August 2016 to January 2017. Market comparisons outside that window are also comparisons between different months.
 - No carrier, warehouse or route fields exist in the data, so carrier performance can't be tested directly.
 - The scenarios assume demand doesn't change when promises do. In reality longer promises may lose some orders.
 
@@ -133,17 +149,27 @@ python promise_frontier.py
 
 Its console output, including a check that it reproduces the scenario table, is in [`outputs/promise_frontier_log.txt`](outputs/promise_frontier_log.txt).
 
+The market-by-month check needs the raw file:
+
+```bash
+python market_month.py
+```
+
+Its console output is in [`outputs/market_month_log.txt`](outputs/market_month_log.txt).
+
 ```
 sql/
   01_quality_checks.sql    duplicates, consistency within orders, late-flag audit
   02_orders.sql            order lines -> one row per order with on-time / in-full / OTIF
   03_otif_kpis.sql         OTIF by mode, by month, transit distribution vs promise
+  04_otif_by_market_month.sql  OTIF by market and month with p-chart limits; head to head where markets overlap
 src/
   data.py                  loads the CSV into DuckDB, runs the SQL
   drivers.py               chi-square tests per factor and mode; model vs lookup check
   promise.py               OTIF under alternative promises
   charts.py
 promise_frontier.py        every allowed promise combination scored; efficient frontier and targets
+market_month.py            p-chart checks by market and month, run rule, dispersion test, head to head
 outputs/
   summary.csv              headline numbers
   otif_by_mode.csv  otif_by_month.csv  transit_vs_promise.csv
@@ -151,4 +177,5 @@ outputs/
   model_check.csv          AUC and log loss for each approach
   promise_scenarios.csv    on_time_by_promise.csv
   promise_frontier.csv     promise_frontier_steps.csv    promise_frontier_targets.csv
+  otif_by_market_month.csv otif_by_market.csv            otif_market_overlap.csv
 ```
