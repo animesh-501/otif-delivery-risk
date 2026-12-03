@@ -6,6 +6,23 @@
 
 `SQL (DuckDB)` `Python` `pandas` `SciPy` `scikit-learn` `LightGBM` `matplotlib`
 
+## Case map
+
+The project is written up as a company case: an online retailer whose head of customer operations asks why only 41% of orders arrive on time and in full, and what to fix first ([chapter 1](case-study/01_company_and_question.md)).
+
+| # | Chapter | Status | Result so far |
+|---|---|---|---|
+| 1 | Company and question | Done | Head of customer operations: what promise to show, is Second Class worth its price, fix promises or transit |
+| 2 | Data audit | Partly there | Quality checks pass; no carrier, freight cost or warehouse fields; transit looks simulated |
+| 3 | What happened | Done | OTIF 41%, flat for 37 months; First Class 0% |
+| 4 | Why | Done | Promises shorter than actual transit; Same Day has a noon cutoff |
+| 5 | What will happen | To do | |
+| 6 | What to do | Done | New promises take OTIF from 41% to 80%; each point after 58% costs ~1.25 hours of promise |
+| 7 | What failed | Partly there | A 14-feature model is no better than two rules |
+| 8 | Rollout and monitoring | Partly there | Steps 1-2 now, 3-4 need a commercial call; monthly p-chart |
+| 9 | Startup vs big company | To do | |
+| 10 | Dashboard and summary | Partly there | Tableau pack built, not yet published |
+
 ---
 
 ## Finding
