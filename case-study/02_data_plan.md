@@ -1,0 +1,61 @@
+# Chapter 2: The data plan
+
+## In one breath
+
+Before cooking, you check the fridge. We have the eggs and the flour (every order, its promise and its real delivery time). We don't have the sugar (which truck carried it, what the trip cost, how heavy the box was). So we borrow sugar from a neighbour where we can, and where nobody has any, we use pretend sugar and put a "pretend" sticker on the jar.
+
+## What the data already has
+
+The DataCo file ([source](../data/README.md)) has one row per order line, 180,519 lines from 65,752 orders, January 2015 to January 2018.
+
+| Area | Fields | Used in |
+|---|---|---|
+| Delivery | shipping mode, promised days, actual days, delivery status, order and ship timestamps | Chapters 3, 4, 6 (done) |
+| Order | order id, status (incl. cancelled), quantity, price, discount, sales, profit per order | Chapter 3 (done), cost to serve (Dec 9) |
+| Customer | customer id, segment, city/state/country | Repeat buying after a late order (Dec 8) |
+| Place | order city, country, region, market | Network design (Dec 10) |
+| Product | product id/name, category, department | Stock availability (Dec 7) |
+
+Quality checks already in [`sql/01_quality_checks.sql`](../sql/01_quality_checks.sql): no duplicate lines, every order ships as one, no missing keys.
+
+## What a real retailer would also have, and where it comes from
+
+| # | Missing | Needed for | Source | Real or simulated |
+|---|---|---|---|---|
+| 1 | Coordinates of order cities | Network design in PuLP (Dec 10) | `geonamescache` Python package: 34,006 world cities with latitude/longitude (package MIT, data from GeoNames, CC BY 4.0). Match on order city + country | **Real** |
+| 2 | Public holidays per country | Order-volume forecast (Dec 11) | `holidays` Python package (MIT), 501 countries and regions | **Real** |
+| 3 | Freight rate per shipment | Cost to serve (Dec 9), network design (Dec 10) | Rate card built in the shape of a real one: minimum charge plus rate per kg by weight band, by mode, with transit days. Shape and ranges taken from the Brunel *Supply Chain Logistics Problem* dataset (see below) | **Simulated**, real shape |
+| 4 | Shipment weight | Freight cost (Dec 9) | Weight per unit by product category, stated as an assumption | **Simulated** |
+| 5 | Carrier per order | Carrier on-time comparison (Dec 7) | 2-3 carriers per shipping mode with different on-time rates; the spread is set from the Brunel order list (3 carriers, 0.0-2.9% shipped late) | **Simulated** |
+| 6 | Stock availability | "In full" in OTIF (Dec 7) | Stockout chance per product, so some orders ship short or late for stock reasons. Today the only "in full" signal is cancellation (4.3%) | **Simulated** |
+| 7 | Candidate warehouse sites, fixed cost, capacity | Network design (Dec 10) | Sites are real cities (row 1). Cost and capacity are assumptions; Brunel's warehouse table gives a real reference for spread (19 warehouses, $0.37-2.04 cost per unit, 7-1,070 orders a day) | **Simulated** costs on real places |
+| 8 | Repeat buying after a late order | Customer impact (Dec 8) | Already in the data: customer id + order dates | **Real** (needs the raw file) |
+
+Nothing on this list needs a file from outside except the DataCo zip itself.
+
+## Sources checked
+
+Checked on December 5, 2026. "Downloaded" means the file was fetched and opened, and its contents checked.
+
+| Source | What it is | Licence | Result |
+|---|---|---|---|
+| [geonamescache](https://pypi.org/project/geonamescache/) 3.0.2 | City list with coordinates and population | MIT (package); GeoNames data CC BY 4.0 | Installed; 34,006 cities |
+| [holidays](https://pypi.org/project/holidays/) 0.110 | Public holiday calendars | MIT | Installed; 501 countries and regions |
+| [Supply Chain Logistics Problem Dataset](https://brunel.figshare.com/articles/dataset/Supply_Chain_Logistics_Problem_Dataset/7558679), Kalganova and Dzalbs, Brunel University London | One day of real (anonymised) outbound orders from an Asian network: 9,215 orders, 3 carriers, 7 plants; freight rate card with 1,540 lanes (9 carriers, air and ground, weight bands, minimum charge, rate, transit days); warehouse cost per unit and daily capacity for 19 warehouses | Reused projects cite CC BY 4.0; the figshare page text we could read doesn't show it. **Check the licence box on the figshare page before any of it is committed** | Downloaded from a public GitHub copy ([data/supply_chain.xlsx](https://github.com/arruumkiranadjie/OR-Project_SupplyChainLogisticBrunel)); 794,602 bytes, 7 sheets, matches the 776 kB figshare file |
+
+How the Brunel data is used: as a reference for the shape and spread of simulated rates, carrier reliability and warehouse costs. Its own numbers are from another company, one day in 2013, with anonymised ports, so they are never presented as this retailer's costs. Only parameters derived from it go into the generator, with the source cited.
+
+## Rules for the simulated data
+
+- Generated by `data/simulated/make_simulated.py` (built Mon Dec 7) with a fixed seed, so every run gives the same file.
+- Every assumption is listed at the top of the script and in `data/simulated/README.md` (rate per kg by mode, weight per unit by category, carrier on-time rates, stockout chance, warehouse cost and capacity).
+- Every table, chart and number that uses it says "simulated". Headline numbers on the profile and site come from real data only.
+- Simulated columns are joined to the real orders by order id, so the real fields stay untouched.
+
+## Still to check in the audit (Mon Dec 7, with the raw file)
+
+- Order city and country spelling: how many of the order cities match `geonamescache`, and which need a lookup table (country names may be in Spanish in this file).
+- What the Latitude/Longitude fields in the file point to (store or customer), and whether they can be used directly.
+- Profit per order: range, negatives, and whether it already includes any shipping cost.
+- Customer ids: how many customers order more than once (decides whether Dec 8 has enough repeat buyers).
+- The signs that transit is simulated (uniform 2-6 days, identical across markets), written up as one audit table.

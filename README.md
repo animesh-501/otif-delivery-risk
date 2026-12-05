@@ -13,7 +13,7 @@ The project is written up as a company case: an online retailer whose head of cu
 | # | Chapter | Status | Result so far |
 |---|---|---|---|
 | 1 | Company and question | Done | Head of customer operations: what promise to show, is Second Class worth its price, fix promises or transit |
-| 2 | Data audit | Partly there | Quality checks pass; no carrier, freight cost or warehouse fields; transit looks simulated |
+| 2 | Data audit | Partly there | Quality checks pass. [Data plan](case-study/02_data_plan.md): city coordinates and holidays from real packages; carriers, freight cost, weight and stock simulated (rate shape from a real rate card) |
 | 3 | What happened | Done | OTIF 41%, flat for 37 months; First Class 0% |
 | 4 | Why | Done | Promises shorter than actual transit; Same Day has a noon cutoff |
 | 5 | What will happen | To do | |
