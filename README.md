@@ -152,7 +152,7 @@ The monthly swings are smaller than random noise would give. Around the mode-mix
 
 ```bash
 pip install -r requirements.txt
-# put DataCoSupplyChainDataset.csv in data/raw/ (see data/README.md)
+# the raw orders ship compressed in data/raw/ (see data/README.md)
 python run_all.py
 ```
 

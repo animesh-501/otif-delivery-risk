@@ -1,5 +1,6 @@
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/DataCoSupplyChainDataset.csv.xz
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

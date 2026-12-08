@@ -2,7 +2,11 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The full CSV if it has been unpacked, otherwise the compressed copy kept in the repo
+# (pandas reads .xz directly)
 RAW_FILE = ROOT / "data" / "raw" / "DataCoSupplyChainDataset.csv"
+if not RAW_FILE.exists():
+    RAW_FILE = RAW_FILE.with_name(RAW_FILE.name + ".xz")
 SQL_DIR = ROOT / "sql"
 OUT_DIR = ROOT / "outputs"
 CHART_DIR = ROOT / "charts"

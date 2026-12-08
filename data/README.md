@@ -1,13 +1,9 @@
 # Data
 
-**Source:** [DataCo Smart Supply Chain for Big Data Analysis](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (Mendeley Data, public).
+**Source:** [DataCo Smart Supply Chain for Big Data Analysis](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (Mendeley Data, version 5, DOI [10.17632/8gx2fvg2k6.5](https://doi.org/10.17632/8gx2fvg2k6.5)), by Fabian Constante, Fernando Silva and António Pereira. Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 180,519 order lines from 65,752 orders, Jan 2015 to Jan 2018, with shipping mode, promised and actual transit days, delivery status, market, region, product and customer fields.
 
-The file is about 96 MB, too large to keep in a GitHub repo, so it isn't committed. Download `DataCoSupplyChainDataset.csv` from the link above and place it at:
-
-```
-data/raw/DataCoSupplyChainDataset.csv
-```
+The CSV is about 96 MB, so the repo keeps a compressed copy of it, unchanged: `data/raw/DataCoSupplyChainDataset.csv.xz` (7.3 MB). Every script reads it directly; nothing needs unpacking. To use the original instead, download `DataCoSupplyChainDataset.csv` from the link above and place it at `data/raw/DataCoSupplyChainDataset.csv`; the scripts use it when it's there. The other two files in the Mendeley download (access logs and the column description) aren't used.
 
 The file is Latin-1 encoded; `src/data.py` handles that.
 
