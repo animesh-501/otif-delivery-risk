@@ -48,7 +48,7 @@ Also in the room:
 | Average promise shown at checkout | 2.9 days | The cost of the fix: longer promises may lose orders |
 | Sales on late orders | $20.1M (55% of sales) | How much business is exposed to a broken promise |
 | Cost to serve per order | to come (Dec 9) | What faster delivery would cost |
-| Repeat buying after a late order | to come (Dec 8) | Whether lateness costs customers |
+| Repeat buying after a late order | 55.9% order again within 180 days, late or on time (no measurable gap) | Whether lateness costs customers: in this data, no |
 
 ## The analyst's question list
 
@@ -59,7 +59,7 @@ The case is worked through in this order. Status as of December 8, 2026.
 | 1 | Who is asking, and what do they decide? | Done | this file |
 | 2 | What is in the data, and what is missing? (no carrier, freight cost or warehouse; the transit times look simulated) | Done: audit run (99.7% of lines map to a real city; lat/long is the customer's home; transit, late flag and profit look simulated); missing columns generated and labelled simulated | [`sql/01_quality_checks.sql`](../sql/01_quality_checks.sql), [data audit and plan](02_data_plan.md), [`audit.py`](../audit.py), [`data/simulated/`](../data/simulated/README.md) |
 | 3 | What happened? OTIF by mode, month and market | Done | [README](../README.md#finding) |
-| 4 | Why? | Done: promises are shorter than real transit; Same Day has a noon cutoff. Next: do customers buy less after a late order? | [README](../README.md#how-i-ruled-out-everything-else) |
+| 4 | Why? | Done: promises are shorter than real transit; Same Day has a noon cutoff. Late orders cost no repeat business (+0.5 pts controlled, -0.3 pts same customer; a 1.5-pt drop would have shown) | [README](../README.md#how-i-ruled-out-everything-else), [customer impact](04_customer_impact.md) |
 | 5 | What will happen? A late-order flag at checkout; order volume by market | To do | |
 | 6 | What should we do? | Done for promises (41% → 80%, cost per OTIF point). Next: cost to serve, warehouse network | [README](../README.md#what-its-worth) |
 | 7 | What failed, and the repair | Partly there: a 14-feature model scores no better than two rules. Next: why a late-order model can look 98% accurate and be useless | [README](../README.md#how-i-ruled-out-everything-else) |

@@ -4,7 +4,7 @@
 
 ![Project summary chart](assets/social-preview.png)
 
-`SQL (DuckDB)` `Python` `pandas` `SciPy` `scikit-learn` `LightGBM` `matplotlib`
+`SQL (DuckDB)` `Python` `pandas` `SciPy` `statsmodels` `scikit-learn` `LightGBM` `matplotlib`
 
 ## Case map
 
@@ -15,7 +15,7 @@ The project is written up as a company case: an online retailer whose head of cu
 | 1 | Company and question | Done | Head of customer operations: what promise to show, is Second Class worth its price, fix promises or transit |
 | 2 | Data audit | Done | [Audit](case-study/02_data_plan.md#audit-results): 99.7% of order lines map to a real city; lat/long is the customer's home; transit, late flag and profit look simulated. Weight, freight, carriers, stock-outs and warehouse sites generated and labelled simulated |
 | 3 | What happened | Done | OTIF 41%, flat for 37 months; First Class 0% |
-| 4 | Why | Done | Promises shorter than actual transit; Same Day has a noon cutoff |
+| 4 | Why | Done | Promises shorter than actual transit; Same Day has a noon cutoff. [Late orders cost no repeat business](case-study/04_customer_impact.md) here: 55.9% come back either way; a 1.5-pt drop would have shown |
 | 5 | What will happen | To do | |
 | 6 | What to do | Done | New promises take OTIF from 41% to 80%; each point after 58% costs ~1.25 hours of promise |
 | 7 | What failed | Partly there | A 14-feature model is no better than two rules |
@@ -90,6 +90,18 @@ Cheapest promises for each OTIF target, with both quick wins in place:
 
 Past 58%, OTIF can only be bought with longer promises at a fixed rate of about 1.25 hours of promise per point. Getting it cheaper means narrowing the 2–6 day transit spread, which is a carrier and network question.
 
+### Do late orders cost repeat business?
+
+If late orders drove customers away, fixing them would pay back in repeat sales. I followed 44,842 shipped orders from 12,115 customers and checked who ordered again in the 180 days after delivery ([`customer_impact.py`](customer_impact.py), [`sql/05_customer_journey.sql`](sql/05_customer_journey.sql); full write-up in [chapter 4](case-study/04_customer_impact.md)).
+
+![Customer impact](charts/09_customer_impact.png)
+
+- **Customers come back at the same rate.** 55.9% ordered again within 180 days of an on-time delivery. A late delivery changes that by +0.5 points with controls for mode, segment, order value and history (95% interval -0.6 to +1.5), and by -0.3 points when each customer is compared with themselves (-1.5 to +1.0). Orders and spend in the next 180 days don't move either.
+- **No dose effect.** A 2nd or 3rd late order in a row, or 3-4 days late, makes no difference.
+- **A 1.5-point drop would have shown.** That's the smallest effect this sample could catch (80% power).
+
+So steps 3 and 4 can't be paid for out of retention; they rest on complaints and trust, which this data doesn't record. The lateness here behaves like a coin toss (late and on-time orders went to the same kind of customer), and repeat buying stops on one date: from October 2017 each order comes from a different customer and none of them orders again.
+
 ---
 
 ## How I ruled out everything else
@@ -145,6 +157,7 @@ The monthly swings are smaller than random noise would give. Around the mode-mix
 - The market field rotates over time: most months hold one market's orders, and markets only overlap from August 2016 to January 2017. Market comparisons outside that window are also comparisons between different months.
 - No carrier, warehouse or route fields exist in the data, so carrier performance can't be tested directly. The carrier, freight, weight, stock-out and warehouse columns in [`data/simulated/`](data/simulated/README.md) are generated from stated assumptions; anything built on them is labelled simulated.
 - The scenarios assume demand doesn't change when promises do. In reality longer promises may lose some orders.
+- Customer impact is measured as repeat buying only (no complaints, returns or reviews in the file), on orders delivered by April 2017, since the repeat-buying record ends in September 2017.
 
 ---
 
@@ -183,12 +196,21 @@ python data/simulated/make_simulated.py  # weight, freight, carrier, stock-outs,
 
 Console output in [`outputs/audit_log.txt`](outputs/audit_log.txt) and [`data/simulated/log.txt`](data/simulated/log.txt).
 
+The customer-impact test needs the raw file:
+
+```bash
+python customer_impact.py
+```
+
+Its console output is in [`outputs/customer_impact_log.txt`](outputs/customer_impact_log.txt).
+
 ```
 sql/
   01_quality_checks.sql    duplicates, consistency within orders, late-flag audit
   02_orders.sql            order lines -> one row per order with on-time / in-full / OTIF
   03_otif_kpis.sql         OTIF by mode, by month, transit distribution vs promise
   04_otif_by_market_month.sql  OTIF by market and month with p-chart limits; head to head where markets overlap
+  05_customer_journey.sql  one row per order: customer history before, next order after delivery (ASOF join), late streaks
 src/
   data.py                  loads the CSV into DuckDB, runs the SQL
   drivers.py               chi-square tests per factor and mode; model vs lookup check
@@ -197,6 +219,7 @@ src/
 promise_frontier.py        every allowed promise combination scored; efficient frontier and targets
 market_month.py            p-chart checks by market and month, run rule, dispersion test, head to head
 audit.py                   data audit: city match, lat/long, profit, repeat customers, signs of simulation
+customer_impact.py         do customers buy less after a late order: by mode, controlled, same customer, dose
 data/simulated/
   make_simulated.py        seeded generator; shipments.csv, rate_card.csv, carriers.csv, warehouses.csv (all simulated)
 outputs/
@@ -208,4 +231,5 @@ outputs/
   promise_frontier.csv     promise_frontier_steps.csv    promise_frontier_targets.csv
   otif_by_market_month.csv otif_by_market.csv            otif_market_overlap.csv
   audit_checks.csv         audit_country_match.csv       audit_city_coords.csv   audit_customers.csv
+  customer_impact_effects.csv  customer_impact_by_mode.csv   customer_impact_balance.csv  customer_impact_window.csv
 ```
