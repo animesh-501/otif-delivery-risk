@@ -1,0 +1,47 @@
+SIMULATED DATA (seed 20261207) on 180,519 real order lines, 65,752 orders
+
+Rate card scaled by 0.498 to reach freight = 8% of sales
+Weight per order (kg): median 17.9, 90th pct 139.0, max 496
+
+Freight by shipping mode (simulated)
+                 orders  avg_freight     freight         sales  freight_pct_sales
+shipping_mode                                                                   
+First Class      10079       71.857   724244.46  5.674370e+06              0.128
+Same Day          3571      103.143   368322.47  1.942529e+06              0.190
+Second Class     12778       47.128   602206.12  7.145445e+06              0.084
+Standard Class   39324       31.734  1247909.56  2.202239e+07              0.057
+  all orders: $2.94M = 8.0% of sales
+  freight % of sales by market: Africa 11.1%, Europe 8.2%, LATAM 7.4%, Pacific Asia 9.5%, USCA 5.0%
+
+Carriers: planted vs measured on-time rate
+  shipping_mode       carrier  share_planted  on_time_planted  orders  on_time_measured  share_measured  gap_error_pts
+Standard Class     Carrier A           0.50           0.6253   19749            0.6249          0.5022        -0.0344
+Standard Class     Carrier B           0.35           0.5953   13794            0.5950          0.3508        -0.0318
+Standard Class     Carrier C           0.15           0.5353    5781            0.5355          0.1470         0.0261
+  Second Class     Carrier A           0.60           0.2207    7588            0.2203          0.5938        -0.0388
+  Second Class     Carrier B           0.40           0.1707    5190            0.1721          0.4062         0.1326
+   First Class     Carrier A           0.70           0.0000    7088            0.0000          0.7032         0.0000
+   First Class     Carrier B           0.30           0.0000    2991            0.0000          0.2968         0.0000
+      Same Day Local courier           1.00           0.5164    3571            0.5164          1.0000         0.0000
+
+Stock-outs: 1.62% of lines ship short; 4.35% of orders have a short line
+  in full: real 95.7% -> with simulated stock-outs 91.3%
+  OTIF: real 40.8% -> with simulated stock-outs 39.0%
+
+Warehouse candidate sites: 15 real cities in 5 markets
+site_id       market  matched_name                   order_country  population  fixed_cost_per_year  handling_cost_per_unit  capacity_orders_per_day
+   WH01       Africa         Lagos                         Nigeria  15388000.0             478000.0                    0.64                       30
+   WH02       Africa         Cairo                          Egipto   9606916.0             557000.0                    1.14                       20
+   WH03       Africa      Kinshasa República Democrática del Congo  16000000.0             529000.0                    1.98                       21
+   WH04       Europe        London                     Reino Unido   8961989.0             602000.0                    0.65                       50
+   WH05       Europe        Vienna                         Austria   1691468.0             734000.0                    1.35                       31
+   WH06       Europe        Berlin                        Alemania   3426354.0             593000.0                    1.65                       27
+   WH07        LATAM Santo Domingo            República Dominicana   2201941.0             571000.0                    1.71                       30
+   WH08        LATAM   Tegucigalpa                        Honduras    850848.0             461000.0                    1.55                       59
+   WH09        LATAM       Managua                       Nicaragua    973087.0             540000.0                    0.62                       25
+   WH10 Pacific Asia        Manila                       Filipinas   1600000.0             647000.0                    1.48                       59
+   WH11 Pacific Asia       Jakarta                       Indonesia   8540121.0             557000.0                    1.60                       46
+   WH12 Pacific Asia       Bangkok                       Tailandia   5104476.0             592000.0                    0.91                       39
+   WH13         USCA New York City                  Estados Unidos   8804190.0            1044000.0                    0.70                       42
+   WH14         USCA   Los Angeles                  Estados Unidos   3820914.0             612000.0                    1.21                       59
+   WH15         USCA  Philadelphia                  Estados Unidos   1573916.0             975000.0                    1.13                       55

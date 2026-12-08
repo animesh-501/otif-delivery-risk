@@ -52,12 +52,12 @@ Also in the room:
 
 ## The analyst's question list
 
-The case is worked through in this order. Status as of December 5, 2026.
+The case is worked through in this order. Status as of December 8, 2026.
 
 | # | Question | Status | Where |
 |---|---|---|---|
 | 1 | Who is asking, and what do they decide? | Done | this file |
-| 2 | What is in the data, and what is missing? (no carrier, freight cost or warehouse; the transit times look simulated) | Partly there: quality checks done; gaps listed with a source for each | [`sql/01_quality_checks.sql`](../sql/01_quality_checks.sql), [data plan](02_data_plan.md); full audit planned |
+| 2 | What is in the data, and what is missing? (no carrier, freight cost or warehouse; the transit times look simulated) | Done: audit run (99.7% of lines map to a real city; lat/long is the customer's home; transit, late flag and profit look simulated); missing columns generated and labelled simulated | [`sql/01_quality_checks.sql`](../sql/01_quality_checks.sql), [data audit and plan](02_data_plan.md), [`audit.py`](../audit.py), [`data/simulated/`](../data/simulated/README.md) |
 | 3 | What happened? OTIF by mode, month and market | Done | [README](../README.md#finding) |
 | 4 | Why? | Done: promises are shorter than real transit; Same Day has a noon cutoff. Next: do customers buy less after a late order? | [README](../README.md#how-i-ruled-out-everything-else) |
 | 5 | What will happen? A late-order flag at checkout; order volume by market | To do | |

@@ -1,0 +1,13 @@
+,value
+seed,20261207.0
+orders,65752.0
+weight_kg_median,17.9
+rate_card_scale,0.4977123271778033
+freight_total,2942682.6100000003
+freight_pct_sales,0.07999738502750252
+lines_short_share,0.016186661791833548
+orders_short_share,0.04351198442632924
+otif_real,0.40833738897676114
+otif_with_simulated_stockouts,0.3895090643630612
+max_carrier_gap_error_pts,0.13260176525706213
+warehouse_sites,15.0

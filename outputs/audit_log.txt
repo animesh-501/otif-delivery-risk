@@ -1,0 +1,32 @@
+Order lines 180,519 | orders 65,752 | customers 20,652
+
+Order countries: 164 | matched to ISO code: 164
+Order city + country pairs: 3,665 | matched to a real city: 3,637 (99.2%) | share of order lines: 99.7% | of sales: 99.7%
+  biggest unmatched: Donets'k (Ucrania) 72; Brandenburgo (Alemania) 58; Zanyán (Irán) 58; North York (Canada) 54; Kahramanmara? (Turquía) 39; Bra?ov (Rumania) 39; Menia (Egipto) 31; K'ut'aisi (Georgia) 30; Gy?r (Hungría) 25; Dniprodzerzhyns'k (Ucrania) 22; Ras al Khaymah (Emiratos Árabes Unidos) 22; Beykoz (Turquía) 20; Guzmán (México) 20; Ramat Aviv (Israel) 17; Jiangdu (China) 15
+
+Latitude/Longitude: 11,835 distinct points over 20,652 customers | inside a US/Puerto Rico box: 99.9%
+  distance to the customer's city: median 7 km, within 50 km 91.0% (20,548 customers matched)
+  distance to the order's city:    median 6,947 km, within 50 km 0.3%
+  order lines where order city = customer city: 0.1%
+
+Profit: per line $-4,275 to $912; profit ratio -2.75 to 0.50
+  'Order Profit Per Order' = 'Benefit per order' on 100.0% of lines; = item total x profit ratio on 100.0%
+  lines at a loss 18.7% | orders at a loss 21.2% | overall margin 12.0%
+  margin by shipping mode: First Class 12.6%, Same Day 11.6%, Second Class 11.7%, Standard Class 12.0%
+  margin on-time vs late: on time 12.2%, late 11.8%
+  profit ratio by mode, Kruskal-Wallis p = 0.53
+
+Customers: 20,652 | orders 65,752 | with 2+ orders 57.0% | median orders 3, max 15
+  days to next order: median 116, 90th pct 372
+  came back after a late first order 56.8% vs on-time first order 57.2% (first look; the customer-impact chapter does this properly)
+  customer countries: {'EE. UU.': 12719, 'Puerto Rico': 7933}
+
+Signs the file is simulated
+  Late flag = actual days > promised days: 100.00% of shipped orders; all 2,855 cancelled orders flagged 0, though 58% of them show actual > promised
+  Second Class: transit 2-6 days, flat (chi-square vs uniform): 100.0% in 2-6; shares 20.1%, 19.8%, 20.1%, 20.0%, 20.1%; p = 0.99
+  Standard Class: transit 2-6 days, flat (chi-square vs uniform): 100.0% in 2-6; shares 20.1%, 20.0%, 20.0%, 19.8%, 20.1%; p = 0.87
+  Standard Class transit by market (chi-square): p = 0.99, Cramér's V = 0.006
+  Customer addresses vs order destinations: customers in 2 countries (EE. UU. 62%, Puerto Rico 38%); orders go to 164 countries
+  Prices per product over 3 years: 100% of 118 products have one price
+  Profit ratio explained by product (eta squared): 0.001; a typical product has 76 different profit ratios
+  Products sold: 118 products

@@ -13,7 +13,7 @@ The project is written up as a company case: an online retailer whose head of cu
 | # | Chapter | Status | Result so far |
 |---|---|---|---|
 | 1 | Company and question | Done | Head of customer operations: what promise to show, is Second Class worth its price, fix promises or transit |
-| 2 | Data audit | Partly there | Quality checks pass. [Data plan](case-study/02_data_plan.md): city coordinates and holidays from real packages; carriers, freight cost, weight and stock simulated (rate shape from a real rate card) |
+| 2 | Data audit | Done | [Audit](case-study/02_data_plan.md#audit-results): 99.7% of order lines map to a real city; lat/long is the customer's home; transit, late flag and profit look simulated. Weight, freight, carriers, stock-outs and warehouse sites generated and labelled simulated |
 | 3 | What happened | Done | OTIF 41%, flat for 37 months; First Class 0% |
 | 4 | Why | Done | Promises shorter than actual transit; Same Day has a noon cutoff |
 | 5 | What will happen | To do | |
@@ -143,7 +143,7 @@ The monthly swings are smaller than random noise would give. Around the mode-mix
 
 - **The transit times look simulated.** They're perfectly uniform from 2 to 6 days, with identical distributions across 5 markets and 23 regions. Real networks are messier. Treat the specific percentages as a worked example; the method (test the suspects, check the promise against the distribution) is what carries over.
 - The market field rotates over time: most months hold one market's orders, and markets only overlap from August 2016 to January 2017. Market comparisons outside that window are also comparisons between different months.
-- No carrier, warehouse or route fields exist in the data, so carrier performance can't be tested directly.
+- No carrier, warehouse or route fields exist in the data, so carrier performance can't be tested directly. The carrier, freight, weight, stock-out and warehouse columns in [`data/simulated/`](data/simulated/README.md) are generated from stated assumptions; anything built on them is labelled simulated.
 - The scenarios assume demand doesn't change when promises do. In reality longer promises may lose some orders.
 
 ---
@@ -174,6 +174,15 @@ python market_month.py
 
 Its console output is in [`outputs/market_month_log.txt`](outputs/market_month_log.txt).
 
+The data audit and the simulated columns need the raw file:
+
+```bash
+python audit.py                          # places, lat/long, profit, repeat customers, signs of simulation
+python data/simulated/make_simulated.py  # weight, freight, carrier, stock-outs, warehouse sites (seeded)
+```
+
+Console output in [`outputs/audit_log.txt`](outputs/audit_log.txt) and [`data/simulated/log.txt`](data/simulated/log.txt).
+
 ```
 sql/
   01_quality_checks.sql    duplicates, consistency within orders, late-flag audit
@@ -187,6 +196,9 @@ src/
   charts.py
 promise_frontier.py        every allowed promise combination scored; efficient frontier and targets
 market_month.py            p-chart checks by market and month, run rule, dispersion test, head to head
+audit.py                   data audit: city match, lat/long, profit, repeat customers, signs of simulation
+data/simulated/
+  make_simulated.py        seeded generator; shipments.csv, rate_card.csv, carriers.csv, warehouses.csv (all simulated)
 outputs/
   summary.csv              headline numbers
   otif_by_mode.csv  otif_by_month.csv  transit_vs_promise.csv
@@ -195,4 +207,5 @@ outputs/
   promise_scenarios.csv    on_time_by_promise.csv
   promise_frontier.csv     promise_frontier_steps.csv    promise_frontier_targets.csv
   otif_by_market_month.csv otif_by_market.csv            otif_market_overlap.csv
+  audit_checks.csv         audit_country_match.csv       audit_city_coords.csv   audit_customers.csv
 ```

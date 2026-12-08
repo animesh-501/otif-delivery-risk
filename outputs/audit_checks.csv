@@ -1,0 +1,18 @@
+area,check,result,what_it_means
+1 Places,Order countries matched to an ISO country code,164 of 164,Country names are written in Spanish; a translated ISO list matches them
+1 Places,"Order city + country pairs matched to a real city (GeoNames, population 500+)","3,637 of 3,665 (99%); 99.7% of lines, 99.7% of sales",Unmatched cities get dropped from network design or placed at the country's largest matched city
+2 Lat/Long,Coordinates inside the US / Puerto Rico,99.9% of customers,
+2 Lat/Long,Median distance from the point to the customer's city,7 km (91% within 50 km),
+2 Lat/Long,Median distance from the point to the order's delivery city,"6,947 km (0% within 50 km)","Network design uses the order city's coordinates from GeoNames, never these fields"
+3 Profit,Profit fields agree (per line = benefit = item total x ratio),100.0% / 100.0% of lines,Profit is a ratio applied to the item total
+3 Profit,Orders at a loss,21.2% (lines 18.7%); margin 12.0%,
+3 Profit,Margin spread across shipping modes,1.0 pts (Kruskal-Wallis p = 0.53),"Faster modes don't earn less, so no shipping cost is inside profit; cost to serve adds freight on top"
+4 Customers,Customers with 2+ orders,"57.0% of 20,652 customers (median gap 116 days)",Enough repeat buyers for the customer-impact chapter
+5 Simulated?,Late flag = actual days > promised days,"100.00% of shipped orders; all 2,855 cancelled orders flagged 0, though 58% of them show actual > promised",
+5 Simulated?,"Second Class: transit 2-6 days, flat (chi-square vs uniform)","100.0% in 2-6; shares 20.1%, 19.8%, 20.1%, 20.0%, 20.1%; p = 0.99",
+5 Simulated?,"Standard Class: transit 2-6 days, flat (chi-square vs uniform)","100.0% in 2-6; shares 20.1%, 20.0%, 20.0%, 19.8%, 20.1%; p = 0.87",
+5 Simulated?,Standard Class transit by market (chi-square),"p = 0.99, Cramér's V = 0.006",
+5 Simulated?,Customer addresses vs order destinations,"customers in 2 countries (EE. UU. 62%, Puerto Rico 38%); orders go to 164 countries",
+5 Simulated?,Prices per product over 3 years,100% of 118 products have one price,
+5 Simulated?,Profit ratio explained by product (eta squared),0.001; a typical product has 76 different profit ratios,
+5 Simulated?,Products sold,118 products,

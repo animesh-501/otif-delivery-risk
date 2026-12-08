@@ -1,0 +1,21 @@
+shipping_mode,minimum_charge,rate_per_kg_to_20kg,rate_per_kg_above_20kg,market,zone_factor
+Standard Class,3.73,0.6968,0.2787,USCA,1.0
+Standard Class,3.73,0.6968,0.2787,LATAM,1.5
+Standard Class,3.73,0.6968,0.2787,Europe,1.8
+Standard Class,3.73,0.6968,0.2787,Pacific Asia,2.0
+Standard Class,3.73,0.6968,0.2787,Africa,2.2
+Second Class,5.47,1.0452,0.4181,USCA,1.0
+Second Class,5.47,1.0452,0.4181,LATAM,1.5
+Second Class,5.47,1.0452,0.4181,Europe,1.8
+Second Class,5.47,1.0452,0.4181,Pacific Asia,2.0
+Second Class,5.47,1.0452,0.4181,Africa,2.2
+First Class,8.21,1.5678,0.6271,USCA,1.0
+First Class,8.21,1.5678,0.6271,LATAM,1.5
+First Class,8.21,1.5678,0.6271,Europe,1.8
+First Class,8.21,1.5678,0.6271,Pacific Asia,2.0
+First Class,8.21,1.5678,0.6271,Africa,2.2
+Same Day,12.44,2.3641,0.9456,USCA,1.0
+Same Day,12.44,2.3641,0.9456,LATAM,1.5
+Same Day,12.44,2.3641,0.9456,Europe,1.8
+Same Day,12.44,2.3641,0.9456,Pacific Asia,2.0
+Same Day,12.44,2.3641,0.9456,Africa,2.2
