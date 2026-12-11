@@ -17,7 +17,7 @@ The project is written up as a company case: an online retailer whose head of cu
 | 3 | What happened | Done | OTIF 41%, flat for 37 months; First Class 0% |
 | 4 | Why | Done | Promises shorter than actual transit; Same Day has a noon cutoff. [Late orders cost no repeat business](case-study/04_customer_impact.md) here: 55.9% come back either way; a 1.5-pt drop would have shown |
 | 5 | What will happen | To do | |
-| 6 | What to do | Done | New promises take OTIF from 41% to 80%; each point after 58% costs ~1.25 hours of promise |
+| 6 | What to do | Done | New promises take OTIF from 41% to 80%; each point after 58% costs ~1.25 hours of promise. [Cost to serve](case-study/06_cost_to_serve.md) (simulated freight): Same Day -9.4% and First Class -1.5% margin after freight; orders under $100 lose money |
 | 7 | What failed | Partly there | A 14-feature model is no better than two rules |
 | 8 | Rollout and monitoring | Partly there | Steps 1-2 now, 3-4 need a commercial call; monthly p-chart |
 | 9 | Startup vs big company | To do | |
@@ -104,6 +104,27 @@ So steps 3 and 4 can't be paid for out of retention; they rest on complaints and
 
 ---
 
+### What each order costs to serve
+
+Freight takes most of the profit, so the promise decision also needs a price tag. The order file has no shipping cost, so freight comes from the simulated rate card in [`data/simulated/`](data/simulated/README.md) (8% of gross sales); order values and profit before freight are real ([`cost_to_serve.py`](cost_to_serve.py), [`sql/06_cost_to_serve.sql`](sql/06_cost_to_serve.sql); full write-up in [chapter 6](case-study/06_cost_to_serve.md)).
+
+![Cost to serve](charts/10_cost_to_serve.png)
+
+| Mode (simulated freight) | Freight per order | Margin before freight | Margin after freight | Freight change to break even |
+|---|---|---|---|---|
+| Same Day | $103 | 11.7% | **-9.4%** | must fall 45% |
+| First Class | $72 | 12.7% | **-1.5%** | must fall 11% |
+| Second Class | $47 | 11.7% | +2.3% | can rise 25% |
+| Standard Class | $32 | 12.0% | +5.7% | can rise 90% |
+| **All shipped orders** | $45 | 12.0% | **3.1%** | can rise 35% |
+
+- **Freight takes 74% of the profit** ($3.81M before, $0.99M after). Same Day and First Class are 21% of orders and lose $230K between them.
+- **Orders under $100 lose money** (-7.6%): they pay the minimum charge on a $50 average order.
+- **The whale curve is mostly noise here.** The top 64% of customers earn 288% of profit, but with every order at the average margin the curve flattens to 122%. A customer's freight-driven margin on odd-numbered orders says nothing about their even-numbered ones (Spearman -0.01). Act on order rules (Same Day pricing, a minimum order value) and leave customer lists until the split-half check holds.
+- **The mode ranking holds at half and 1.5x the simulated freight.** Same Day is the first to lose money at every level.
+
+---
+
 ## How I ruled out everything else
 
 **1. Statistical tests within each shipping mode.** If region or product drove lateness, the late rate would differ across them within the same mode. I ran a chi-square test for every factor in every mode where lateness varies (27 tests, Bonferroni-corrected):
@@ -157,6 +178,7 @@ The monthly swings are smaller than random noise would give. Around the mode-mix
 - The market field rotates over time: most months hold one market's orders, and markets only overlap from August 2016 to January 2017. Market comparisons outside that window are also comparisons between different months.
 - No carrier, warehouse or route fields exist in the data, so carrier performance can't be tested directly. The carrier, freight, weight, stock-out and warehouse columns in [`data/simulated/`](data/simulated/README.md) are generated from stated assumptions; anything built on them is labelled simulated.
 - The scenarios assume demand doesn't change when promises do. In reality longer promises may lose some orders.
+- Cost to serve uses simulated freight (level, per-kg rates and market distance factors are assumptions) and counts freight only; the file has no delivery charge paid by the customer.
 - Customer impact is measured as repeat buying only (no complaints, returns or reviews in the file), on orders delivered by April 2017, since the repeat-buying record ends in September 2017.
 
 ---
@@ -204,6 +226,14 @@ python customer_impact.py
 
 Its console output is in [`outputs/customer_impact_log.txt`](outputs/customer_impact_log.txt).
 
+Cost to serve needs the raw file and the simulated freight:
+
+```bash
+python cost_to_serve.py
+```
+
+Its console output is in [`outputs/cost_to_serve_log.txt`](outputs/cost_to_serve_log.txt).
+
 ```
 sql/
   01_quality_checks.sql    duplicates, consistency within orders, late-flag audit
@@ -211,6 +241,7 @@ sql/
   03_otif_kpis.sql         OTIF by mode, by month, transit distribution vs promise
   04_otif_by_market_month.sql  OTIF by market and month with p-chart limits; head to head where markets overlap
   05_customer_journey.sql  one row per order: customer history before, next order after delivery (ASOF join), late streaks
+  06_cost_to_serve.sql     one row per shipped order and per customer: profit before and after freight, whale-curve rank
 src/
   data.py                  loads the CSV into DuckDB, runs the SQL
   drivers.py               chi-square tests per factor and mode; model vs lookup check
@@ -220,6 +251,7 @@ promise_frontier.py        every allowed promise combination scored; efficient f
 market_month.py            p-chart checks by market and month, run rule, dispersion test, head to head
 audit.py                   data audit: city match, lat/long, profit, repeat customers, signs of simulation
 customer_impact.py         do customers buy less after a late order: by mode, controlled, same customer, dose
+cost_to_serve.py           profit after simulated freight by mode, market, order size; whale curve; split-half and freight-level checks
 data/simulated/
   make_simulated.py        seeded generator; shipments.csv, rate_card.csv, carriers.csv, warehouses.csv (all simulated)
 outputs/
@@ -232,4 +264,5 @@ outputs/
   otif_by_market_month.csv otif_by_market.csv            otif_market_overlap.csv
   audit_checks.csv         audit_country_match.csv       audit_city_coords.csv   audit_customers.csv
   customer_impact_effects.csv  customer_impact_by_mode.csv   customer_impact_balance.csv  customer_impact_window.csv
+  cost_to_serve_by_group.csv   cost_to_serve_whale.csv       cost_to_serve_checks.csv
 ```

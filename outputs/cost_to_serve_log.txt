@@ -1,0 +1,101 @@
+Cost to serve on 62,897 shipped orders (2,855 cancelled orders left out: never shipped)
+  20,261 customers; net sales $31.64M
+  Freight is SIMULATED (data/simulated/shipments.csv); profit before freight is real
+
+By all
+                      orders  avg_order_value  margin_before_freight  freight_pct_sales  margin_after_freight  freight_per_order  orders_at_loss_before  orders_at_loss_after  breakeven_freight_multiple
+group                                                                                                                                                                                                   
+All shipped orders  62897.0          503.119                   0.12              0.089                 0.031             44.781                  0.211                 0.322                       1.351
+
+By shipping mode
+                  orders  avg_order_value  margin_before_freight  freight_pct_sales  margin_after_freight  freight_per_order  orders_at_loss_before  orders_at_loss_after  breakeven_freight_multiple
+group                                                                                                                                                                                               
+First Class      9602.0          506.243                  0.127              0.142                -0.015             71.803                  0.205                 0.392                       0.894
+Same Day         3407.0          489.202                  0.117              0.211                -0.094            103.224                  0.213                 0.511                       0.552
+Second Class    12256.0          502.662                  0.117              0.094                 0.023             47.276                  0.214                 0.330                       1.248
+Standard Class  37632.0          503.730                  0.120              0.063                 0.057             31.783                  0.212                 0.284                       1.900
+
+By market
+                orders  avg_order_value  margin_before_freight  freight_pct_sales  margin_after_freight  freight_per_order  orders_at_loss_before  orders_at_loss_after  breakeven_freight_multiple
+group                                                                                                                                                                                             
+Africa         3689.0          537.322                  0.121              0.123                -0.002             65.975                  0.210                 0.355                       0.986
+Europe        17763.0          526.283                  0.121              0.091                 0.030             47.903                  0.211                 0.323                       1.330
+LATAM         16414.0          537.946                  0.121              0.082                 0.039             44.173                  0.214                 0.300                       1.474
+Pacific Asia  16853.0          423.503                  0.116              0.106                 0.010             44.725                  0.208                 0.363                       1.096
+USCA           8178.0          531.545                  0.124              0.056                 0.068             29.777                  0.216                 0.262                       2.214
+
+By order size
+                orders  avg_order_value  margin_before_freight  freight_pct_sales  margin_after_freight  freight_per_order  orders_at_loss_before  orders_at_loss_after  breakeven_freight_multiple
+group                                                                                                                                                                                             
+1 under $100   5284.0           50.292                  0.114              0.190                -0.076              9.558                  0.186                 0.529                       0.598
+2 $100-199     7198.0          153.443                  0.119              0.083                 0.035             12.795                  0.196                 0.280                       1.422
+3 $200-399    15053.0          301.149                  0.126              0.079                 0.047             23.936                  0.199                 0.278                       1.589
+4 $400-799    23495.0          586.712                  0.119              0.086                 0.033             50.365                  0.222                 0.311                       1.383
+5 $800+       11867.0         1007.538                  0.120              0.095                 0.026             95.254                  0.225                 0.332                       1.271
+
+By customer segment
+               orders  avg_order_value  margin_before_freight  freight_pct_sales  margin_after_freight  freight_per_order  orders_at_loss_before  orders_at_loss_after  breakeven_freight_multiple
+group                                                                                                                                                                                            
+Consumer     32614.0          503.390                  0.121              0.089                 0.031             45.041                  0.211                 0.322                       1.350
+Corporate    19017.0          505.918                  0.120              0.088                 0.032             44.676                  0.213                 0.320                       1.363
+Home Office  11266.0          497.609                  0.119              0.089                 0.030             44.207                  0.210                 0.322                       1.337
+
+By mode x market
+                                 orders  avg_order_value  margin_before_freight  freight_pct_sales  margin_after_freight  freight_per_order  orders_at_loss_before  orders_at_loss_after  breakeven_freight_multiple
+group                                                                                                                                                                                                              
+First Class / Africa             536.0          549.658                  0.140              0.192                -0.052            105.645                  0.201                 0.453                       0.727
+First Class / Europe            2753.0          534.296                  0.128              0.145                -0.017             77.545                  0.211                 0.404                       0.884
+First Class / LATAM             2498.0          536.880                  0.128              0.133                -0.005             71.464                  0.205                 0.365                       0.965
+First Class / Pacific Asia      2543.0          426.324                  0.125              0.167                -0.042             71.358                  0.192                 0.442                       0.749
+First Class / USCA              1272.0          526.846                  0.117              0.089                 0.029             46.669                  0.217                 0.289                       1.323
+Same Day / Africa                223.0          514.085                  0.093              0.288                -0.194            147.809                  0.256                 0.587                       0.324
+Same Day / Europe                949.0          521.159                  0.114              0.218                -0.104            113.546                  0.216                 0.527                       0.522
+Same Day / LATAM                 870.0          513.941                  0.117              0.197                -0.080            101.302                  0.221                 0.475                       0.593
+Same Day / Pacific Asia          918.0          403.913                  0.123              0.245                -0.123             99.159                  0.194                 0.584                       0.501
+Same Day / USCA                  447.0          535.949                  0.123              0.133                -0.010             71.157                  0.206                 0.360                       0.925
+Second Class / Africa            685.0          537.286                  0.111              0.133                -0.022             71.401                  0.220                 0.378                       0.834
+Second Class / Europe           3459.0          525.925                  0.113              0.097                 0.016             50.782                  0.207                 0.326                       1.166
+Second Class / LATAM            3160.0          537.165                  0.124              0.086                 0.038             46.121                  0.209                 0.301                       1.445
+Second Class / Pacific Asia     3338.0          422.367                  0.108              0.112                -0.005             47.511                  0.226                 0.385                       0.956
+Second Class / USCA             1614.0          536.626                  0.133              0.058                 0.074             31.299                  0.213                 0.257                       2.275
+Standard Class / Africa         2245.0          536.695                  0.122              0.087                 0.035             46.720                  0.205                 0.301                       1.405
+Standard Class / Europe        10602.0          524.778                  0.123              0.064                 0.059             33.391                  0.212                 0.282                       1.927
+Standard Class / LATAM          9886.0          540.578                  0.119              0.059                 0.060             31.627                  0.216                 0.268                       2.028
+Standard Class / Pacific Asia  10054.0          424.955                  0.115              0.076                 0.040             32.093                  0.207                 0.315                       1.528
+Standard Class / USCA           4845.0          530.680                  0.123              0.040                 0.083             21.018                  0.217                 0.247                       3.106
+
+All shipped orders: profit $3.81M (12.0%) before freight, freight $2.82M (8.9% of net sales), $0.99M (3.1%) after: freight takes 74% of profit
+  Same Day: -9.4% after freight; freight would have to fall 45% to break even
+  First Class: -1.5% after freight; freight would have to fall 11% to break even
+  Second Class: +2.3% after freight; freight could rise 25% before it loses money
+  Standard Class: +5.7% after freight; freight could rise 90% before it loses money
+
+Whale curve (customers, most profitable first)
+  actual profit per order: 36.0% of customers lose money ($1.86M); top 64.0% earn 288% of profit, the rest give back 188%; top 10% earn 127%
+  every order at the average margin: 24.4% of customers lose money ($0.22M); top 75.6% earn 122% of profit, the rest give back 22%; top 10% earn 45%
+
+Split-half check, customers with 4+ orders (margin on odd vs even orders)
+                            measure  customers  spearman_rho  p_value  loss_both_halves  loss_both_if_independent
+        actual profit after freight       8036         0.132    0.000             0.143                     0.121
+average-margin profit after freight       8036        -0.010    0.363             0.044                     0.047
+       profit before freight (real)       8036         0.145    0.000             0.062                     0.048
+
+What makes a customer cost more to serve (every order at the average margin, so only freight matters)
+                    fast_band            size_band  customers  losing_customers  margin_after_freight
+          no Same Day / First avg order under $200     3016.0             0.604                 0.014
+          no Same Day / First   avg order $200-499     4874.0             0.031                 0.060
+          no Same Day / First      avg order $500+     3252.0             0.059                 0.051
+  under half Same Day / First avg order under $200       26.0             0.077                 0.038
+  under half Same Day / First   avg order $200-499     2228.0             0.199                 0.029
+  under half Same Day / First      avg order $500+     3404.0             0.231                 0.023
+half or more Same Day / First avg order under $200      824.0             0.783                -0.108
+half or more Same Day / First   avg order $200-499     1485.0             0.238                 0.007
+half or more Same Day / First      avg order $500+     1152.0             0.484                -0.005
+
+Freight level sensitivity (simulated freight scaled; margin after freight)
+                           measure  margin_after_freight  losing_customers  orders_at_loss  margin_same_day  margin_first_class  margin_second_class  margin_standard_class
+ freight x 0.5 (4% of gross sales)                 0.076             0.279           0.261            0.011               0.056                0.070                  0.088
+   freight x 1 (8% of gross sales)                 0.031             0.360           0.322           -0.094              -0.015                0.023                  0.057
+freight x 1.5 (12% of gross sales)                -0.013             0.443           0.385           -0.200              -0.086               -0.024                  0.025
+
+Outputs written to outputs and charts

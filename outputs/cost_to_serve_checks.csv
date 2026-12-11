@@ -1,0 +1,23 @@
+check,measure,customers,spearman_rho,p_value,loss_both_halves,loss_both_if_independent,group,losing_customers,margin_after_freight,orders_at_loss,margin_same_day,margin_first_class,margin_second_class,margin_standard_class,actual,avg_margin
+split-half (odd vs even orders),actual profit after freight,8036.0,0.13240446449894358,9.322386535825512e-33,0.14347934295669487,0.12088500887370696,,,,,,,,,,
+split-half (odd vs even orders),average-margin profit after freight,8036.0,-0.01015701653439068,0.3626143479439083,0.04405176704828273,0.04733601729003952,,,,,,,,,,
+split-half (odd vs even orders),profit before freight (real),8036.0,0.14452565720657332,9.146558956784022e-39,0.06209556993529119,0.04807485280895007,,,,,,,,,,
+customers by fast-mode share and average order value (average-margin version),no Same Day / First,3016.0,,,,,avg order under $200,0.6041114058355438,0.014316800916244814,,,,,,,
+customers by fast-mode share and average order value (average-margin version),no Same Day / First,4874.0,,,,,avg order $200-499,0.030775543701272057,0.059555260014882164,,,,,,,
+customers by fast-mode share and average order value (average-margin version),no Same Day / First,3252.0,,,,,avg order $500+,0.05934809348093481,0.050505947791643406,,,,,,,
+customers by fast-mode share and average order value (average-margin version),under half Same Day / First,26.0,,,,,avg order under $200,0.07692307692307693,0.03835351991885703,,,,,,,
+customers by fast-mode share and average order value (average-margin version),under half Same Day / First,2228.0,,,,,avg order $200-499,0.1992818671454219,0.028611413793349933,,,,,,,
+customers by fast-mode share and average order value (average-margin version),under half Same Day / First,3404.0,,,,,avg order $500+,0.23061104582843714,0.02320438047856387,,,,,,,
+customers by fast-mode share and average order value (average-margin version),half or more Same Day / First,824.0,,,,,avg order under $200,0.7827669902912622,-0.10839226485827233,,,,,,,
+customers by fast-mode share and average order value (average-margin version),half or more Same Day / First,1485.0,,,,,avg order $200-499,0.2383838383838384,0.007441890795408032,,,,,,,
+customers by fast-mode share and average order value (average-margin version),half or more Same Day / First,1152.0,,,,,avg order $500+,0.484375,-0.004958395148091706,,,,,,,
+freight level,freight x 0.5 (4% of gross sales),,,,,,,0.27900893341888355,0.07578266994180183,0.261459211091149,0.011003679035268868,0.05592985417573581,0.07030973460034197,0.088347737540912,,
+freight level,freight x 1 (8% of gross sales),,,,,,,0.36010068604708556,0.031279009636969654,0.3215574669698078,-0.09449883734096551,-0.01498725827100583,0.023283845760601864,0.05680016459782265,,
+freight level,freight x 1.5 (12% of gross sales),,,,,,,0.44267311583831004,-0.013224650667862516,0.3845016455474824,-0.20000135371719985,-0.08590437071774747,-0.02374204307913825,0.025252591654733307,,
+whale curve,customers,,,,,,,,,,,,,,20261.0,20261.0
+whale curve,losing_customers,,,,,,,,,,,,,,0.36010068604708556,0.24445979961502393
+whale curve,peak_customer_share,,,,,,,,,,,,,,0.6398993139529144,0.755540200384976
+whale curve,peak_profit_share,,,,,,,,,,,,,,2.876633925456819,1.2249265395883937
+whale curve,tail_gives_back,,,,,,,,,,,,,,1.8766339254568192,0.2249265395883937
+whale curve,top_10pct_profit_share,,,,,,,,,,,,,,1.2719740729017932,0.4479347599217121
+whale curve,loss_from_losing_customers,,,,,,,,,,,,,,1857518.126693619,222635.38924258103

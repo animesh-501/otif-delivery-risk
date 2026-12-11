@@ -47,12 +47,12 @@ Also in the room:
 | Cancellation rate | 4.3% | The only "in full" signal in this data |
 | Average promise shown at checkout | 2.9 days | The cost of the fix: longer promises may lose orders |
 | Sales on late orders | $20.1M (55% of sales) | How much business is exposed to a broken promise |
-| Cost to serve per order | to come (Dec 9) | What faster delivery would cost |
+| Cost to serve per order (simulated freight) | $45 freight per order; margin 12.0% before freight, 3.1% after. Same Day -9.4%, First Class -1.5% | What faster delivery would cost: [chapter 6](06_cost_to_serve.md) |
 | Repeat buying after a late order | 55.9% order again within 180 days, late or on time (no measurable gap) | Whether lateness costs customers: in this data, no |
 
 ## The analyst's question list
 
-The case is worked through in this order. Status as of December 8, 2026.
+The case is worked through in this order. Status as of December 11, 2026.
 
 | # | Question | Status | Where |
 |---|---|---|---|
@@ -61,7 +61,7 @@ The case is worked through in this order. Status as of December 8, 2026.
 | 3 | What happened? OTIF by mode, month and market | Done | [README](../README.md#finding) |
 | 4 | Why? | Done: promises are shorter than real transit; Same Day has a noon cutoff. Late orders cost no repeat business (+0.5 pts controlled, -0.3 pts same customer; a 1.5-pt drop would have shown) | [README](../README.md#how-i-ruled-out-everything-else), [customer impact](04_customer_impact.md) |
 | 5 | What will happen? A late-order flag at checkout; order volume by market | To do | |
-| 6 | What should we do? | Done for promises (41% → 80%, cost per OTIF point). Next: cost to serve, warehouse network | [README](../README.md#what-its-worth) |
+| 6 | What should we do? | Done for promises (41% → 80%, cost per OTIF point) and cost to serve (simulated freight: Same Day and First Class lose money after freight, orders under $100 too; customer-level losses don't repeat). Next: price Second Class, warehouse network | [README](../README.md#what-its-worth), [cost to serve](06_cost_to_serve.md) |
 | 7 | What failed, and the repair | Partly there: a 14-feature model scores no better than two rules. Next: why a late-order model can look 98% accurate and be useless | [README](../README.md#how-i-ruled-out-everything-else) |
 | 8 | How to roll it out and monitor it | Partly there: steps 1-2 now, steps 3-4 need a commercial decision; p-chart check | [README](../README.md#what-its-worth) |
 | 9 | How would a startup and a big company each do this? | To do | |
